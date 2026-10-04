@@ -16,6 +16,28 @@ rather than a flattering one, and coverage over the paths that fail quietly.
 
 ## Projects
 
+### 🔍 [scout](https://github.com/gulsherassad/scout)
+Type in an attacker and it finds the players across Europe's top 5 leagues who
+play most like them, filterable by age, market value and contract.
+
+| | |
+|---|---|
+| **Recall@10** | 0.258 on a split-half self-retrieval benchmark, over 12x a random baseline |
+| **Data** | ~2,000 matches and 44,000+ shots across the Premier League, La Liga, Bundesliga, Serie A and Ligue 1 |
+| **Market join** | Every player matched to Transfermarkt, with a 50-pair sample verified against season goals and minutes |
+
+Each player is described by per-90 output, how their chances are created, and
+where they shoot from, using shot-location zones learned with NMF. There are no
+labels for "similar players", so I built the evaluation myself: split each
+player's season in half and check whether the two halves find each other. That
+benchmark decided what stayed in. Shot zones raised recall@10 from 0.205 to 0.258
+and helped on all 20 test splits, while two other ideas measured worse and were
+dropped. Validation checks in the ingestion pipeline caught two errors in the
+source data, own goals logged as shots and duplicated matches. Every result comes
+with a short explanation of which traits made the two players similar.
+
+`Python` · `scikit-learn` · `pandas` · `FastAPI` · `React` · `TypeScript` · `pytest` · `Vitest`
+
 ### ✅ [task-manager-api](https://github.com/gulsherassad/task-manager-api)
 A RESTful task-management API built with Java and Spring Boot, with full CRUD,
 filtering, request validation, and a layered controller-service-repository architecture.
