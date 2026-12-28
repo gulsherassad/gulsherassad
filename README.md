@@ -150,6 +150,27 @@ to a protein floor, a calorie ceiling, and optional carb and fat ranges.
 
 `Python` · `FastAPI` · `PuLP` · `PostgreSQL` · `Alembic` · `React` · `Docker` · `pytest` · `Vitest`
 
+### 📅 [Bayesian-study-planning-system](https://github.com/gulsherassad/Bayesian-study-planning-system)
+Enter your exam dates and how hard each topic is for you, and it picks a study
+action for every day until the closest exam and books it in Google Calendar. Solo
+final project for COSC 329 (Learning Analytics) at UBCO.
+
+| | |
+|---|---|
+| **Model** | 10-variable Bayesian network covering topic difficulty, mastery, study need and stress |
+| **Decision** | Picks the highest expected utility of four actions: a 5-hour block, 2-hour practice, 1-hour review or rest |
+| **Calendar** | Books into its own separate calendar, and rerunning it replaces the old plan |
+
+Belief propagation estimates how much studying you need and how stressed you're
+likely to be, and a utility function weighs exam success against stress. A
+struggling student with three hard topics gets practice sessions early and 5-hour
+blocks in the last three days, while an advanced student with easy topics gets
+rest days. The probabilities are set by hand with the reasoning written up in the
+repo, not learned from data, so this shows decision-making under uncertainty
+rather than a validated study method.
+
+`Python` · `pgmpy` · `Google Calendar API` · `NetworkX` · `Matplotlib`
+
 ### 🎬 [movie-review-platform](https://github.com/gulsherassad/movie-review-platform)
 Full-stack movie review platform built by a team of four for COSC 310
 (Software Engineering) at UBCO.
