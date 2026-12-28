@@ -38,6 +38,27 @@ with a short explanation of which traits made the two players similar.
 
 `Python` · `scikit-learn` · `pandas` · `FastAPI` · `React` · `TypeScript` · `pytest` · `Vitest`
 
+### 🚢 [darkwater](https://github.com/gulsherassad/darkwater)
+Live map of ship traffic around Denmark that flags vessels whose tracking signal
+goes silent, positions that look spoofed, and ships meeting at sea.
+
+| | |
+|---|---|
+| **False alarms** | 0.69 per 100 ship-hours at the 60-minute watch threshold, measured on 6,410 real feed gaps |
+| **Trajectory model** | GRU cuts 90th-percentile position error 15% vs dead reckoning at 60 minutes, on a day it wasn't trained on |
+| **Data** | Live AIS feed checked against Danish shore-station records, about 16M rows per day |
+
+The hard part is that most silences come from the feed, not the ship. The free
+feed passes on only a fraction of what ships transmit, so I used the Danish
+records to check whether a quiet ship was still broadcasting. My first detector
+modelled reception in each area of the map, and every live alert I could check
+against those records was a false alarm. I then tested it and a second
+statistical model on simulated switch-offs. A plain timer beat both at similar
+false alarm rates, so the timer is what runs now. The GRU is evaluated offline
+and isn't wired into the live map yet.
+
+`Go` · `TypeScript` · `PyTorch` · `ONNX Runtime` · `deck.gl` · `MapLibre` · `H3` · `WebSockets`
+
 ### ✅ [task-manager-api](https://github.com/gulsherassad/task-manager-api)
 A RESTful task-management API built with Java and Spring Boot, with full CRUD,
 filtering, request validation, and a layered controller-service-repository architecture.
@@ -146,7 +167,7 @@ containers orchestrated with Docker Compose.
 
 | | |
 |---|---|
-| **Languages** | Python, JavaScript, TypeScript, Java, SQL, R |
+| **Languages** | Python, Go, JavaScript, TypeScript, Java, SQL, R |
 | **Backend** | FastAPI, Pydantic, PostgreSQL, Alembic, Uvicorn |
 | **Data & ML** | pandas, NumPy, scikit-learn, PuLP, PyTorch, igraph, LLMs (Anthropic API) |
 | **Frontend** | React, Next.js |
