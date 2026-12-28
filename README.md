@@ -41,6 +41,7 @@ with a short explanation of which traits made the two players similar.
 ### ✅ [task-manager-api](https://github.com/gulsherassad/task-manager-api)
 A RESTful task-management API built with Java and Spring Boot, with full CRUD,
 filtering, request validation, and a layered controller-service-repository architecture.
+
 | | |
 |---|---|
 | **Stack** | Java, Spring Boot, Maven, Spring Data JPA, H2, JUnit |
@@ -88,6 +89,29 @@ The README publishes the full model comparison, Elo-only and Poisson-only includ
 
 `Python` · `FastAPI` · `scikit-learn` · `pandas` · `pytest` · `Render`
 
+### 🕸️ [cosc421-passing-networks](https://github.com/gulsherassad/cosc421-passing-networks)
+How does a football team's passing change when it goes a goal up or down? Built
+for COSC 421 (Network Science) at UBCO by a team of three.
+
+| | |
+|---|---|
+| **Networks** | 1,566 directed, weighted passing networks, one per team per scoreline |
+| **Data** | All 380 matches and 282,379 completed passes of the 2015/16 Premier League (StatsBomb) |
+| **Validation** | Score tagging checked against official results: 380/380 matches agree |
+
+Most passing-network studies build one network per match, which mixes the minutes
+a team spent winning, drawing and losing. Splitting every match by scoreline showed
+that teams route the ball through fewer players and fewer passing links whenever
+the score isn't level, and that winning and losing look almost the same. Across the
+league, centre-backs' share of passing rose about 30% when trailing. Louvain
+community detection found weak groups for every team, but champions Leicester City
+organized by flank more than anyone else (0.80 match score vs a 0.55 league average).
+Drawing segments run longer than the others, which inflates density, so the main
+comparison uses only length-matched segments. The results are averages without
+significance tests, and the report says so.
+
+`R` · `igraph` · `StatsBombR`
+
 ### 🥗 [macro_optimizer](https://github.com/gulsherassad/macro_optimizer)
 Meal planning as a constrained optimization problem: minimize calories subject
 to a protein floor, a calorie ceiling, and optional carb and fat ranges.
@@ -122,11 +146,12 @@ containers orchestrated with Docker Compose.
 
 | | |
 |---|---|
-| **Languages** | Python, JavaScript, TypeScript, Java, SQL |
+| **Languages** | Python, JavaScript, TypeScript, Java, SQL, R |
 | **Backend** | FastAPI, Pydantic, PostgreSQL, Alembic, Uvicorn |
-| **Data & ML** | pandas, NumPy, scikit-learn, PuLP, PyTorch, LLMs (Anthropic API) |
+| **Data & ML** | pandas, NumPy, scikit-learn, PuLP, PyTorch, igraph, LLMs (Anthropic API) |
 | **Frontend** | React, Next.js |
 | **Tooling** | Git, Docker, pytest, Vitest, Render |
+
 ---
 
 ## Background
@@ -136,4 +161,4 @@ modelling something real and being honest about how well it worked.
 
 ## Reach me
 [Email](mailto:gulsherassad1@gmail.com) ·
-[LinkedIn](https://www.linkedin.com/in/gulshera/) ·
+[LinkedIn](https://www.linkedin.com/in/gulshera/)
